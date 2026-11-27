@@ -16,6 +16,13 @@ export const JobDescriptionSchema = z.object({
     max: z.string().nullable()
   }).nullable(),
   gender: z.enum(["MAN", "WOMAN"]).nullable(),
+  category: z.string().nullable(),
+  experience: z.object({
+    raw: z.string(),
+    minYears: z.string().nullable(),
+    maxYears: z.string().nullable()
+  }).nullable(),
+  education: z.enum(["HIGH_SCHOOL", "ASSOCIATE", "BACHELOR", "MASTER", "PHD"]).nullable()
 });
 
 export type JobDescriptionType = z.infer<

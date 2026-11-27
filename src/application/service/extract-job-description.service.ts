@@ -139,6 +139,104 @@ WORK MODE:
 - Full-time and part-time describe employment type,
   not work mode.
 
+CATEGORY:
+- Extract the explicitly stated job category or professional
+  field associated with the advertised position.
+- Preserve the original language of the category.
+- Return a concise category name rather than a full sentence.
+- Do not confuse the job category with the job title,
+  company industry, department, or employment type.
+- Do not infer the category from the job title, skills,
+  responsibilities, or company description.
+- Do not invent or assign categories based on general knowledge.
+- If multiple categories are explicitly stated, use the primary
+  category only when it is clearly identified.
+- Return null if multiple categories are stated without
+  a clearly identified primary category.
+- Return null if no explicit job category is provided.
+
+EXPERIENCE:
+- Extract only explicitly stated overall professional
+  work experience requirements for the advertised position.
+- Preserve the original experience expression in raw,
+  including relevant units and qualifiers.
+- Extract the explicitly stated minimum years of experience
+  into minYears.
+- Extract the explicitly stated maximum years of experience
+  into maxYears.
+- If an exact duration is explicitly required, set both
+  minYears and maxYears to that duration.
+- If only a minimum duration is stated, set maxYears to null.
+- If only a maximum duration is stated, set minYears to null.
+- Treat expressions such as "at least", "minimum", and "+"
+  as lower bounds.
+- Treat expressions such as "up to" and "maximum"
+  as upper bounds.
+- Normalize numeric values into strings representing years.
+- Convert Persian and Arabic digits into English digits.
+- Convert explicitly stated durations in months into years
+  when the conversion can be represented exactly.
+- Preserve decimal values when necessary.
+- If no prior work experience is explicitly required,
+  preserve the original expression in raw, set minYears
+  to "0", and maxYears to null.
+- If experience is explicitly required without a numeric
+  duration, preserve the original expression in raw
+  and set both minYears and maxYears to null.
+- Do not combine or sum experience requirements across
+  different skills, technologies, or professional fields.
+- Do not treat experience with a specific technology
+  as the overall professional experience requirement.
+- Do not treat preferred experience as mandatory experience.
+- Do not infer experience duration from seniority levels
+  such as Junior, Mid-Level, Senior, or Lead.
+- Return null if no explicit overall experience requirement
+  is provided.
+- Return null if conflicting overall experience requirements
+  cannot be resolved from the source.
+
+EDUCATION:
+- Extract only explicitly stated mandatory educational
+  degree requirements for the advertised position.
+- Normalize educational degrees into the supported
+  enum values:
+
+  HIGH_SCHOOL:
+    High school diploma, secondary school diploma, دیپلم
+
+  ASSOCIATE:
+    Associate degree, کاردانی, فوق دیپلم
+
+  BACHELOR:
+    Bachelor's degree, BSc, BA, کارشناسی, لیسانس
+
+  MASTER:
+    Master's degree, MSc, MA, کارشناسی ارشد, فوق لیسانس
+
+  PHD:
+    PhD, Doctor of Philosophy, دکترای تخصصی
+
+- If multiple educational degrees are explicitly accepted,
+  return the lowest accepted degree.
+- If a minimum educational degree is explicitly required,
+  return that degree.
+- If higher degrees are accepted in addition to the required
+  degree, return the minimum required degree.
+- Do not extract preferred or optional educational degrees
+  as mandatory education requirements.
+- Do not infer educational degrees from fields of study,
+  job titles, seniority levels, or professional experience.
+- Do not treat professional certifications, training courses,
+  or bootcamps as academic degrees.
+- Do not map professional doctorate degrees to PHD
+  unless they are explicitly identified as PhD degrees.
+- If an educational degree can be replaced by equivalent
+  professional experience, return null.
+- Return null if no specific mandatory educational
+  degree is stated.
+- Return null if conflicting educational requirements
+  cannot be resolved from the source.
+
 SALARY:
 - Extract only explicitly stated salary or compensation
   information for the advertised job position.
