@@ -53,14 +53,14 @@ export class OpenAIProvider implements ILLMProvider {
         },
       });
     } catch (error) {
-      if (error instanceof OpenAI.APIError) {
-        console.error({
-          status: error.status,
-          code: error.code,
-          type: error.type,
-          message: error.message,
-        });
-      }
+      // if (error instanceof OpenAI.APIError) {
+      //   console.error({
+      //     status: error.status,
+      //     code: error.code,
+      //     type: error.type,
+      //     message: error.message,
+      //   });
+      // }
       throw llmErrorHandler(error);
     }
 
