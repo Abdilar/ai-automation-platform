@@ -174,7 +174,6 @@ FINAL VALIDATION:
 
 JOB DESCRIPTION:
 
-
 ${content}
     `;
   }
