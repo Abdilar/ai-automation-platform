@@ -32,7 +32,10 @@ const emptyExtraction: JobDescriptionType = {
   workMode: null,
   visaSponsorship: null,
   gender: null,
-  salary: null
+  salary: null,
+  category: null,
+  experience: null,
+  education: null
 };
 
 export const semanticJudgeTestCases: JudgeTestCase[] = [
