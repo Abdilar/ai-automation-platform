@@ -31,6 +31,8 @@ const emptyExtraction: JobDescriptionType = {
   benefits: [],
   workMode: null,
   visaSponsorship: null,
+  gender: null,
+  salary: null
 };
 
 export const semanticJudgeTestCases: JudgeTestCase[] = [
