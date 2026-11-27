@@ -139,6 +139,52 @@ WORK MODE:
 - Full-time and part-time describe employment type,
   not work mode.
 
+SALARY:
+- Extract only explicitly stated salary or compensation
+  information for the advertised job position.
+- Return null if no salary information is provided.
+- Preserve the original salary expression in raw,
+  including currency, payment period, and qualifiers.
+- Extract the explicitly stated lower salary bound into min.
+- Extract the explicitly stated upper salary bound into max.
+- If a single fixed salary is stated, set both min and max
+  to that amount.
+- If only a minimum salary is stated, set max to null.
+- If only a maximum salary is stated, set min to null.
+- Normalize numeric amounts into digit-only strings.
+- Convert Persian and Arabic digits into English digits.
+- Expand explicitly stated numeric units such as thousand,
+  million, K, and M into their full numeric values.
+- Do not convert currencies or payment periods.
+- Do not estimate, calculate, or infer missing salary bounds.
+- If salary is negotiable, competitive, or unspecified
+  numerically, preserve the original expression in raw
+  and set both min and max to null.
+- Do not treat bonuses, commissions, allowances, insurance,
+  or other employment benefits as base salary.
+- Do not combine salary amounts with different currencies
+  or payment periods into a single range.
+- If conflicting salary information cannot be resolved
+  from the source, return null.
+
+GENDER:
+- Extract gender only when an explicit gender-related
+  hiring condition is stated for the advertised position.
+- Use MAN only when the position explicitly requires
+  male candidates.
+- Use WOMAN only when the position explicitly requires
+  female candidates.
+- Return null when both genders are accepted.
+- Return null when gender is unspecified or irrelevant.
+- Return null when gender is stated only as a preference
+  rather than a mandatory hiring condition.
+- Do not infer gender from the job title, industry,
+  responsibilities, workplace, or company description.
+- Do not infer gender from pronouns or gendered language.
+- Do not extract gender information referring to customers,
+  colleagues, managers, or other individuals.
+- Return null if explicit gender requirements conflict.
+
 VISA SPONSORSHIP:
 - Use AVAILABLE only when visa sponsorship is explicitly offered.
 - Use NOT_AVAILABLE only when visa sponsorship is explicitly denied.

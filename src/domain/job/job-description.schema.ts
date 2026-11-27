@@ -10,6 +10,12 @@ export const JobDescriptionSchema = z.object({
   benefits: z.array(z.string()),
   workMode: z.enum(["ONSITE", "REMOTE", "HYBRID"]).nullable(),
   visaSponsorship: z.enum(["AVAILABLE", "NOT_AVAILABLE"]).nullable(),
+  salary: z.object({
+    raw: z.string(),
+    min: z.string().nullable(),
+    max: z.string().nullable()
+  }).nullable(),
+  gender: z.enum(["MAN", "WOMAN"]).nullable(),
 });
 
 export type JobDescriptionType = z.infer<
